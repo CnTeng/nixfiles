@@ -5,7 +5,7 @@ locals {
 }
 
 resource "cloudflare_email_routing_settings" "main" {
-  zone_id            = cloudflare_zone.zones["sp_xyz"].id
+  zone_id            = local.cf_main_zone.id
   support_subaddress = false
 }
 
@@ -19,7 +19,7 @@ resource "cloudflare_email_routing_address" "destinations" {
 resource "cloudflare_email_routing_rule" "rules" {
   for_each = local.email_rules
 
-  zone_id = cloudflare_zone.zones["sp_xyz"].id
+  zone_id = local.cf_main_zone.id
   name    = "${each.key} email rule"
   enabled = true
 
@@ -36,14 +36,14 @@ resource "cloudflare_email_routing_rule" "rules" {
 }
 
 resource "resend_domain" "main" {
-  name = cloudflare_zone.zones["sp_xyz"].name
+  name = local.cf_main_zone.name
 }
 
 resource "cloudflare_dns_record" "resend" {
   for_each = { for r in resend_domain.main.records : "${r.record}/${r.type}/${r.name}" => r }
 
-  zone_id  = cloudflare_zone.zones["sp_xyz"].id
-  name     = "${each.value.name}.${cloudflare_zone.zones["sp_xyz"].name}"
+  zone_id  = local.cf_main_zone.id
+  name     = "${each.value.name}.${local.cf_main_zone.name}"
   ttl      = 1
   type     = each.value.type
   content  = each.value.type == "TXT" ? "\"${each.value.value}\"" : each.value.value
@@ -52,8 +52,8 @@ resource "cloudflare_dns_record" "resend" {
 }
 
 resource "cloudflare_dns_record" "dmarc" {
-  zone_id = cloudflare_zone.zones["sp_xyz"].id
-  name    = "_dmarc.${cloudflare_zone.zones["sp_xyz"].name}"
+  zone_id = local.cf_main_zone.id
+  name    = "_dmarc.${local.cf_main_zone.name}"
   ttl     = 1
   type    = "TXT"
   content = "\"v=DMARC1; p=quarantine;\""

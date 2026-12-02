@@ -1,10 +1,15 @@
 locals {
   cf_account_id = one(data.cloudflare_accounts.yufei.result).id
 
-  zones = {
-    sp_xyz = { zone = "snakepi.xyz" }
-    sp_eo  = { zone = "snakepi.eu.org" }
-    ms_eo  = { zone = "mrsnake.eu.org" }
+  cf_zones = {
+    sp_xyz = "snakepi.xyz"
+    sp_eo  = "snakepi.eu.org"
+    ms_eo  = "mrsnake.eu.org"
+  }
+
+  cf_main_zone = {
+    id   = cloudflare_zone.zones["sp_xyz"].id
+    name = cloudflare_zone.zones["sp_xyz"].name
   }
 
   cf_api_permissions = {
@@ -24,16 +29,16 @@ data "cloudflare_accounts" "yufei" {
 data "cloudflare_api_token_permission_groups_list" "all" {}
 
 resource "cloudflare_zone" "zones" {
-  for_each = local.zones
+  for_each = local.cf_zones
 
   account = {
     id = local.cf_account_id
   }
-  name = each.value.zone
+  name = each.value
 }
 
 resource "cloudflare_zone_setting" "rocket_loader" {
-  for_each = local.zones
+  for_each = local.cf_zones
 
   zone_id    = cloudflare_zone.zones[each.key].id
   setting_id = "rocket_loader"
@@ -56,7 +61,7 @@ resource "cloudflare_api_token" "cdntls" {
 }
 
 locals {
-  tokens_output = {
+  tokens_private_output = {
     cf_tls_token = cloudflare_api_token.cdntls.value
   }
 }

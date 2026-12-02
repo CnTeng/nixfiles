@@ -17,14 +17,14 @@ locals {
     }
   }
 
-  local = {
+  local_hosts = {
     rxtp = {
       system = "x86_64-linux"
       type   = "local"
     }
   }
 
-  hosts    = merge(local.hcloud, local.lightsail, local.local)
+  hosts    = merge(local.hcloud, local.lightsail, local.local_hosts)
   hosts_ip = { for host, outputs in merge(module.hcloud, module.lightsail) : host => outputs.ip }
 }
 
@@ -54,8 +54,8 @@ module "host" {
   source   = "./modules/host"
   for_each = local.hosts
 
-  zone_id    = cloudflare_zone.zones["sp_xyz"].id
-  zone_name  = cloudflare_zone.zones["sp_xyz"].name
+  zone_id    = local.cf_main_zone.id
+  zone_name  = local.cf_main_zone.name
   name       = each.key
   system     = each.value.system
   type       = each.value.type

@@ -18,7 +18,7 @@ resource "github_actions_secret" "ssh_config" {
   %{for host, data in module.host~}
   %{if data.type == "remote"~}
   Host ${host}
-    HostName ${module.host[host].ipv4}
+    HostName ${data.ipv4}
   %{endif~}
   %{endfor}
   EOF
@@ -30,8 +30,8 @@ resource "github_actions_secret" "ssh_known_hosts" {
   value       = <<-EOF
   %{for host, data in module.host~}
   %{if data.type == "remote"~}
-  ${module.host[host].ipv4} ${module.host[host].host_rsa_key_pub}
-  ${module.host[host].ipv4} ${module.host[host].host_ed25519_key_pub}
+  ${data.ipv4} ${data.host_rsa_key_pub}
+  ${data.ipv4} ${data.host_ed25519_key_pub}
   %{endif~}
   %{endfor}
   EOF

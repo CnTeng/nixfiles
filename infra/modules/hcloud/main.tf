@@ -23,7 +23,7 @@ locals {
   }
 }
 
-resource "hcloud_server" "server" {
+resource "hcloud_server" "main" {
   name        = var.hostname
   server_type = var.plan
   image       = "debian-12"

@@ -1,15 +1,15 @@
 locals {
-  public_output = jsonencode(merge(
-    { r2 = local.r2_public_output },
-    { hosts = local.hosts_public_output },
-  ))
-  private_output = yamlencode(merge(
-    { tokens = local.tokens_output },
-    { r2 = local.r2_private_output },
-    { hosts = local.hosts_private_output },
-    { oidc = local.oidc_private_output },
-    { email = local.email_private_output },
-  ))
+  public_output = jsonencode({
+    r2    = local.r2_public_output
+    hosts = local.hosts_public_output
+  })
+  private_output = yamlencode({
+    tokens = local.tokens_private_output
+    r2     = local.r2_private_output
+    hosts  = local.hosts_private_output
+    oidc   = local.oidc_private_output
+    email  = local.email_private_output
+  })
 }
 
 resource "terraform_data" "output" {

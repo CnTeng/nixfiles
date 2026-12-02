@@ -6,7 +6,7 @@ variable "zone_name" {
   type = string
 }
 
-resource "cloudflare_dns_record" "host_rec_v4" {
+resource "cloudflare_dns_record" "ipv4" {
   zone_id = var.zone_id
   name    = "${var.name}.${var.zone_name}"
   ttl     = 1
@@ -19,7 +19,7 @@ resource "cloudflare_dns_record" "host_rec_v4" {
   }
 }
 
-resource "cloudflare_dns_record" "host_rec_v6" {
+resource "cloudflare_dns_record" "ipv6" {
   zone_id = var.zone_id
   name    = "${var.name}.v6.${var.zone_name}"
   ttl     = 1

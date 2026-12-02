@@ -1,5 +1,5 @@
 locals {
-  dns_rec = {
+  dns_records = {
     "@"    = { content = module.host["hcde"].ipv4 }
     anki   = { content = module.host["hcde"].ipv4 }
     atuin  = { content = module.host["hcde"].ipv4 }
@@ -13,11 +13,11 @@ locals {
   }
 }
 
-resource "cloudflare_dns_record" "dns_rec" {
-  for_each = local.dns_rec
+resource "cloudflare_dns_record" "records" {
+  for_each = local.dns_records
 
-  zone_id = cloudflare_zone.zones["sp_xyz"].id
-  name    = each.key == "@" ? cloudflare_zone.zones["sp_xyz"].name : "${each.key}.${cloudflare_zone.zones["sp_xyz"].name}"
+  zone_id = local.cf_main_zone.id
+  name    = each.key == "@" ? local.cf_main_zone.name : "${each.key}.${local.cf_main_zone.name}"
   ttl     = 1
   type    = "A"
   content = each.value.content

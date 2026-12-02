@@ -15,7 +15,7 @@ resource "cloudflare_r2_bucket" "buckets" {
   storage_class = "Standard"
 }
 
-resource "cloudflare_api_token" "r2_tokens" {
+resource "cloudflare_api_token" "r2" {
   for_each = local.r2_buckets
 
   name   = "r2_${each.key}"
@@ -36,12 +36,12 @@ resource "cloudflare_r2_custom_domain" "nix_cache" {
   bucket_name = cloudflare_r2_bucket.buckets["nix_cache"].name
   domain      = "cache.snakepi.xyz"
   enabled     = true
-  zone_id     = cloudflare_zone.zones["sp_xyz"].id
+  zone_id     = local.cf_main_zone.id
   min_tls     = "1.2"
 }
 
 resource "cloudflare_ruleset" "nix_cache_redirects" {
-  zone_id     = cloudflare_zone.zones["sp_xyz"].id
+  zone_id     = local.cf_main_zone.id
   name        = "nix cache redirects"
   description = "Redirect the nix cache root to its landing page"
   kind        = "zone"
@@ -89,7 +89,7 @@ locals {
   }
 
   r2_private_output = {
-    for name, token in cloudflare_api_token.r2_tokens : name => {
+    for name, token in cloudflare_api_token.r2 : name => {
       access_key = token.id
       secret_key = sha256(token.value)
     }

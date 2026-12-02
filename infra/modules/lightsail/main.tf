@@ -23,7 +23,7 @@ locals {
   }
 }
 
-resource "aws_lightsail_instance" "instance" {
+resource "aws_lightsail_instance" "main" {
   name              = var.hostname
   availability_zone = var.region
   blueprint_id      = "ubuntu_22_04"
@@ -36,11 +36,11 @@ resource "aws_lightsail_static_ip" "ipv4" {
 
 resource "aws_lightsail_static_ip_attachment" "ipv4" {
   static_ip_name = aws_lightsail_static_ip.ipv4.id
-  instance_name  = aws_lightsail_instance.instance.id
+  instance_name  = aws_lightsail_instance.main.id
 }
 
 resource "aws_lightsail_instance_public_ports" "main" {
-  instance_name = aws_lightsail_instance.instance.name
+  instance_name = aws_lightsail_instance.main.name
 
   dynamic "port_info" {
     for_each = flatten([
@@ -53,19 +53,18 @@ resource "aws_lightsail_instance_public_ports" "main" {
     ])
 
     content {
-      protocol          = port_info.value.protocol
-      from_port         = port_info.value.port
-      to_port           = port_info.value.port
-      cidrs             = ["0.0.0.0/0"]
-      cidr_list_aliases = []
-      ipv6_cidrs        = ["::/0", ]
+      protocol   = port_info.value.protocol
+      from_port  = port_info.value.port
+      to_port    = port_info.value.port
+      cidrs      = ["0.0.0.0/0"]
+      ipv6_cidrs = ["::/0"]
     }
   }
 }
 
 output "ip" {
   value = {
-    ipv4 = aws_lightsail_instance.instance.public_ip_address
-    ipv6 = aws_lightsail_instance.instance.ipv6_addresses[0]
+    ipv4 = aws_lightsail_static_ip.ipv4.ip_address
+    ipv6 = aws_lightsail_instance.main.ipv6_addresses[0]
   }
 }
