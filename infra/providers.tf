@@ -22,6 +22,10 @@ terraform {
       source  = "trozz/pocketid"
       version = "~> 2.0"
     }
+    resend = {
+      source  = "Softwarehuset-com/resend"
+      version = "~> 2.0"
+    }
     sops = {
       source  = "carlpett/sops"
       version = "~> 1.0"

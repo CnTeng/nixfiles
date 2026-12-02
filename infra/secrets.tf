@@ -29,6 +29,10 @@ provider "pocketid" {
   api_token = local.secrets.pocketid.token
 }
 
+provider "resend" {
+  api_key = local.secrets.resend.token
+}
+
 provider "tailscale" {
   api_key = local.secrets.tailscale.token
 }

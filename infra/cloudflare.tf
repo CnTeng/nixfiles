@@ -6,11 +6,22 @@ locals {
     sp_eo  = { zone = "snakepi.eu.org" }
     ms_eo  = { zone = "mrsnake.eu.org" }
   }
+
+  cf_api_permissions = {
+    for x in data.cloudflare_api_token_permission_groups_list.all.result :
+    x.name => x.id if contains([
+      "Zone Read",
+      "DNS Write",
+      "Workers R2 Storage Bucket Item Write",
+    ], x.name)
+  }
 }
 
 data "cloudflare_accounts" "yufei" {
   name = "yufei"
 }
+
+data "cloudflare_api_token_permission_groups_list" "all" {}
 
 resource "cloudflare_zone" "zones" {
   for_each = local.zones
@@ -27,19 +38,6 @@ resource "cloudflare_zone_setting" "rocket_loader" {
   zone_id    = cloudflare_zone.zones[each.key].id
   setting_id = "rocket_loader"
   value      = "off"
-}
-
-data "cloudflare_api_token_permission_groups_list" "all" {}
-
-locals {
-  cf_api_permissions = {
-    for x in data.cloudflare_api_token_permission_groups_list.all.result :
-    x.name => x.id if contains([
-      "Zone Read",
-      "DNS Write",
-      "Workers R2 Storage Bucket Item Write",
-    ], x.name)
-  }
 }
 
 resource "cloudflare_api_token" "cdntls" {

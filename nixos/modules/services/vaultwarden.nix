@@ -20,13 +20,13 @@ in
 
         PUSH_ENABLED = true;
 
-        SMTP_HOST = "smtp.gmail.com";
+        SMTP_HOST = "smtp.resend.com";
         SMTP_FROM = "noreply@snakepi.xyz";
         SMTP_FROM_NAME = "Vaultwarden";
-        SMTP_USERNAME = "istengyf";
+        SMTP_USERNAME = "resend";
         SMTP_PASSWORD_FILE = config.sops.secrets."vaultwarden/smtp_password".path;
-        SMTP_SECURITY = "starttls";
-        SMTP_PORT = 587;
+        SMTP_SECURITY = "force_tls";
+        SMTP_PORT = 465;
 
         EXPERIMENTAL_CLIENT_FEATURE_FLAGS = "fido2-vault-credentials,ssh-key-vault-item,ssh-agent";
       };
@@ -56,9 +56,8 @@ in
 
     sops.secrets = {
       "vaultwarden/smtp_password" = {
-        key = "smtp/password";
+        key = "email/resend_smtp_token";
         owner = user;
-        sopsFile = ./secrets.yaml;
         restartUnits = [ config.systemd.services.vaultwarden.name ];
       };
 

@@ -21,12 +21,12 @@ in
         UI_CONFIG_DISABLED = true;
 
         EMAILS_VERIFIED = true;
-        SMTP_HOST = "smtp.gmail.com";
-        SMTP_PORT = 587;
+        SMTP_HOST = "smtp.resend.com";
+        SMTP_PORT = 465;
         SMTP_FROM = "noreply@snakepi.xyz";
-        SMTP_USER = "istengyf";
+        SMTP_USER = "resend";
         SMTP_PASSWORD_FILE = config.sops.secrets."pocket-id/smtp_password".path;
-        SMTP_TLS = "starttls";
+        SMTP_TLS = "tls";
         EMAIL_LOGIN_NOTIFICATION_ENABLED = true;
         EMAIL_ONE_TIME_ACCESS_AS_ADMIN_ENABLED = true;
         EMAIL_API_KEY_EXPIRATION_ENABLED = true;
@@ -49,9 +49,8 @@ in
       };
 
       "pocket-id/smtp_password" = {
-        key = "smtp/password";
+        key = "email/resend_smtp_token";
         owner = config.services.pocket-id.user;
-        sopsFile = ./secrets.yaml;
         restartUnits = [ config.systemd.services.pocket-id.name ];
       };
     };

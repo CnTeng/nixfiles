@@ -42,11 +42,11 @@ in
         OIDC_CLIENT_ID_FILE = config.sops.secrets."outline/oidc_client_id".path;
         OIDC_CLIENT_SECRET_FILE = config.sops.secrets."outline/oidc_client_secret".path;
 
-        SMTP_HOST = "smtp.gmail.com";
-        SMTP_PORT = "587";
-        SMTP_USERNAME = "istengyf";
+        SMTP_HOST = "smtp.resend.com";
+        SMTP_PORT = "465";
+        SMTP_USERNAME = "resend";
         SMTP_PASSWORD_FILE = config.sops.secrets."outline/smtp_password".path;
-        SMTP_SECURE = "false";
+        SMTP_SECURE = "true";
         SMTP_FROM_EMAIL = "Outline <noreply@snakepi.xyz>";
       };
 
@@ -93,9 +93,8 @@ in
       };
 
       "outline/smtp_password" = {
-        key = "smtp/password";
+        key = "email/resend_smtp_token";
         owner = config.services.outline.user;
-        sopsFile = ./secrets.yaml;
         restartUnits = [ config.systemd.services.outline.name ];
       };
 
