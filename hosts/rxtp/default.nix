@@ -28,6 +28,7 @@
 
   programs' = {
     anki.enable = true;
+    antigravity.enable = true;
     calibre.enable = true;
     chromium.enable = true;
     codex.enable = true;
