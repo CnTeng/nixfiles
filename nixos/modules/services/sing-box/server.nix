@@ -34,7 +34,7 @@ in
     services.caddy = {
       package = pkgs.caddy.withPlugins {
         plugins = [ "github.com/mholt/caddy-l4@v0.1.2" ];
-        hash = "sha256-orq1LkXp8KeBLsp1eoRQ+dHGeM9t+R47Be58s0/irWI=";
+        hash = "sha256-jUZYbF7nlQyZIh2w1RJvobm4ie2ChqmfnWipOlYcTJ4=";
       };
       globalConfig = /* caddy */ ''
         default_bind 127.0.0.1
