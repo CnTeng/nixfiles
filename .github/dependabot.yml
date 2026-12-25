@@ -13,6 +13,8 @@ updates:
     schedule:
       interval: weekly
       day: friday
+    cooldown:
+      default-days: 0
     commit-message:
       prefix: chore
     labels: ["auto-merge"]
