@@ -45,11 +45,6 @@
       url = "github:CnTeng/ph";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-
-    gaze = {
-      url = "github:GunduLabs/gaze";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
   };
 
   outputs =
