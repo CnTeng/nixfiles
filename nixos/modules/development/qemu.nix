@@ -11,6 +11,6 @@ in
   options.development'.qemu.enable = lib.mkEnableOption "";
 
   config = lib.mkIf cfg.enable {
-    environment.systemPackages = [ pkgs.qemu ];
+    environment.systemPackages = [ pkgs.qemu_kvm ];
   };
 }
